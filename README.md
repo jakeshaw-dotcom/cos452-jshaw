@@ -1,4 +1,4 @@
-# cos452-jshaw
+# Jake Shaw - COS452 Web Graphics in WebGL2
 
 [Week 1: Color Changing Webpage](https://jakeshaw-dotcom.github.io/cos452-jshaw/week01/)
 
