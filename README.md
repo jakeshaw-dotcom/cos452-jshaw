@@ -22,4 +22,6 @@
 
 [Week 11: Lighting(Continued)](https://jakeshaw-dotcom.github.io/cos452-jshaw/week11/)
 
-[Week 13: Animation & Interaction](https://jakeshaw-dotcom.github.io/cos452-jshaw/week13/)
+[Week 12: Animation & Interaction](https://jakeshaw-dotcom.github.io/cos452-jshaw/week12/)
+
+[Week 13: Blending & Transparency](https://jakeshaw-dotcom.github.io/cos452-jshaw/week13/)
