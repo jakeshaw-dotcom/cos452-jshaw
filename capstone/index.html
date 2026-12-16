@@ -139,30 +139,6 @@
     const uModel = gl.getUniformLocation(cubeProg, "u_model");
     const uLight = gl.getUniformLocation(cubeProg, "u_lightDir");
 
-    const quadVAO = gl.createVertexArray();
-    gl.bindVertexArray(quadVAO);
-
-    const quad = new Float32Array([
-      -0.32,-0.32,  0.32,-0.32,  0.32,0.32,
-      -0.32,-0.32,  0.32,0.32,  -0.32,0.32,
-    ]);
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
-    const aPosition = gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(aPosition);
-    gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
-    const uOffset = gl.getUniformLocation(program, "u_offset");
-    const uColor = gl.getUniformLocation(program, "u_color");
-    const uAlpha = gl.getUniformLocation(program, "u_alpha");
-
-    //Section B:
-    const quads = [
-      { off: [ 0.18, 0.12], color: [0.30, 0.85, 0.40] },
-      { off: [-0.18, 0.12], color: [0.95, 0.30, 0.30] },
-      { off: [ 0.00,-0.20], color: [0.35, 0.55, 0.95] },
-    ];
-
     //Section A:
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
