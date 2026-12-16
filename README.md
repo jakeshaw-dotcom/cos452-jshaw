@@ -25,3 +25,5 @@
 [Week 12: Animation & Interaction](https://jakeshaw-dotcom.github.io/cos452-jshaw/week12/)
 
 [Week 13: Blending & Transparency](https://jakeshaw-dotcom.github.io/cos452-jshaw/week13/)
+
+[Capstone: Floating Crystal Scene](https://jakeshaw-dotcom.github.io/cos452-jshaw/capstone/)
