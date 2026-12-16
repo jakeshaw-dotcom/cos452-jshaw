@@ -80,23 +80,23 @@
         [-0.5,-0.5, 0.5],[0.5,-0.5, 0.5],[0.5,0.5, 0.5],[-0.5,0.5, 0.5],
       ];
       const faces = [
-        { idx:[4,5,6,7], n:[0,0,1]},
-        { idx:[1,0,3,2], n:[0,0,-1]},
-        { idx:[5,1,2,6], n:[1,0,0]},
-        { idx:[0,4,7,3], n:[-1,0,0]},
-        { idx:[7,6,2,3], n:[0,1,0]},
-        { idx:[0,1,5,4], n:[0,-1,0]},
+        { idx:[4,5,6,7], n:[0,0,1], c:[1.0, 0.0, 0.0]},
+        { idx:[1,0,3,2], n:[0,0,-1], c:[1.0, 0.65, 0.0]},
+        { idx:[5,1,2,6], n:[1,0,0], c:[1.0, 1.0, 0.0]},
+        { idx:[0,4,7,3], n:[-1,0,0], c:[0.0, 0.5, 0.0]},
+        { idx:[7,6,2,3], n:[0,1,0], c:[0.0, 0.0, 1.0]},
+        { idx:[0,1,5,4], n:[0,-1,0], c:[0.5, 0.0, 0.5]},
       ];
       const out = [];
       for (const f of faces) {
         const [a,b,c,d] = f.idx;
-        for (const i of [a,b,c,a,c,d]) out.push(...p[i], ...f.n, 1.0, 0.95, 0.8); //modified to now be stars
+        for (const i of [a,b,c,a,c,d]) out.push(...p[i], ...f.n, ...f.c); //modified to now be stars
       }
       //Octahedron for moon
       for (const x of [-1,1]) for (const y of [-1,1]) for (const z of [-1,1])
-        out.push(0.8*x,0,0, x,y,z, 0.6,0.6,0.6,
-                0,0.8*y,0, x,y,z, 0.6,0.6,0.6,
-              0,0,0.8*z, x,y,z, 0.6,0.6,0.6,);
+        out.push(0.8*x,0,0, x,y,z, 0.9,0.1,0.9,
+                0,0.8*y,0, x,y,z, 0.9,0.2,0.3,
+              0,0,0.8*z, x,y,z, 0.2,0.2,0.85,);
       return new Float32Array(out);
     }
 
@@ -226,12 +226,12 @@
       gl.viewport(0, 0, canvas.width, canvas.height);
 
       const aspect = canvas.width / canvas.height;
-      const P = perspective(50 * Math.PI / 180, aspect, 0.1, 100);
+      const P = perspective(60 * Math.PI / 180, aspect, 0.1, 100);
       const camera = multiply(translation(0, 0, -4), multiply(rotationX(angleX), rotationY(angleY)));
       const viewProj = multiply(P, camera);
 
       gl.useProgram(program);
-      gl.uniform3f(uLight, 0,5, 0.75, 1.0);
+      gl.uniform3f(uLight, 0.5, 0.75, 1.0);
       gl.clearColor(0.03, 0.04, 0.05, 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
@@ -241,7 +241,7 @@
       //Add Stars:
       for (const [x, y, z] of stars) {
         const spin = multiply(rotationY(time * 2), rotationX(time));
-        const model = multiply(translation(x,y,z), multiply(spin, scaling(0.12)));
+        const model = multiply(translation(x,y,z), multiply(spin, scaling(0.15)));
         draw(model, viewProj, 0, 36);
       }
 
