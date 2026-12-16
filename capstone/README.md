@@ -7,4 +7,5 @@ utilized the lighting learned in week 11, animation with the crystal and cubes r
 
 ## CONTROLS
 
-Arrow Keys / Cursor: Orbit Camera
+- Arrow Keys / Cursor: Orbit Camera
+- Space Bar: Pause/Play
